@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NBA Playoffs 2026 — Paris</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#0a0c10; --bg2:#12151c; --bg3:#1a1e28; --border:#252a38;
+  --text:#e2e8f0; --text2:#94a3b8;
+  --east:#818cf8; --west:#fb923c;
+  --gold:#f59e0b; --green:#22c55e; --red:#ef4444; --gray:#64748b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Barlow Condensed',sans-serif;min-height:100vh}
+
+/* HEADER */
+.hdr{background:linear-gradient(135deg,#0d0f14,#12151c);border-bottom:1px solid var(--border);
+  padding:14px 20px;display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:100}
+.hdr h1{font-size:26px;font-weight:900;letter-spacing:1px;
+  background:linear-gradient(90deg,var(--west),var(--gold),var(--east));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.adm-btn{background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--text2);
+  padding:6px 14px;border-radius:6px;cursor:pointer;font-family:'Barlow Condensed',sans-serif;
+  font-size:13px;letter-spacing:.5px;transition:.2s}
+.adm-btn:hover{background:rgba(255,255,255,.1);color:var(--text)}
+
+/* TABS */
+.tabs{display:flex;background:var(--bg2);border-bottom:1px solid var(--border);padding:0 20px}
+.tab{padding:14px 22px;cursor:pointer;font-size:15px;font-weight:700;letter-spacing:1px;
+  color:var(--text2);border-bottom:3px solid transparent;transition:.2s;text-transform:uppercase}
+.tab:hover{color:var(--text)}
+.tab.active{color:var(--gold);border-bottom-color:var(--gold)}
+
+/* CONTENT */
+.content{padding:20px;max-width:1400px;margin:0 auto}
+.panel{display:none}.panel.active{display:block}
+
+/* BRACKET */
+.bkt-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.conf-hdr{font-size:22px;font-weight:900;letter-spacing:2px;text-transform:uppercase;
+  margin-bottom:14px;text-align:center;padding:10px;border-radius:8px}
+.conf-hdr.west{color:var(--west);background:rgba(251,146,60,.08);border:1px solid rgba(251,146,60,.25)}
+.conf-hdr.east{color:var(--east);background:rgba(129,140,248,.08);border:1px solid rgba(129,140,248,.25)}
+.series-list{display:flex;flex-direction:column;gap:10px}
+
+.sc{background:var(--bg2);border-radius:10px;padding:14px 16px;
+  border:1px solid var(--border);border-left:4px solid var(--gold);transition:.15s}
+.sc:hover{transform:translateY(-1px)}
+.sc.done{border-left-color:var(--green)}
+.sc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.sc-picks{display:flex;gap:6px;font-size:13px;font-weight:700}
+.badge{font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px}
+.badge.live{background:rgba(245,158,11,.15);color:var(--gold);border:1px solid rgba(245,158,11,.3)}
+.badge.fin{background:rgba(34,197,94,.15);color:var(--green);border:1px solid rgba(34,197,94,.3)}
+
+.matchup{display:flex;flex-direction:column;gap:6px}
+.team-row{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:6px;background:var(--bg3)}
+.team-row.leading{background:rgba(245,158,11,.07)}
+.team-row.winner{background:rgba(34,197,94,.08)}
+.seed{font-size:11px;color:var(--text2);font-weight:600;width:14px;text-align:center}
+.abbr{font-size:19px;font-weight:900;flex:1;letter-spacing:.5px}
+.wins{font-size:22px;font-weight:900;color:var(--gold)}
+.wins.max{color:var(--green)}
+
+/* STANDINGS */
+.podium-wrap{display:flex;justify-content:center;align-items:flex-end;gap:20px;
+  padding:20px 0 32px;margin-bottom:8px}
+.p-item{display:flex;flex-direction:column;align-items:center;gap:10px}
+.p-avatar{width:60px;height:60px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-size:22px;font-weight:900}
+.p-item:nth-child(1) .p-avatar{animation:fl 3s ease-in-out .5s infinite}
+.p-item:nth-child(2) .p-avatar{animation:fl 3s ease-in-out 0s infinite}
+.p-item:nth-child(3) .p-avatar{animation:fl 3s ease-in-out 1s infinite}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.p-name{font-size:17px;font-weight:700}
+.p-pts{text-align:center;font-size:13px;line-height:1.5}
+.p-pts b{color:var(--gold)}
+.p-pts span{color:var(--gray)}
+.p-block{border-radius:8px 8px 0 0;width:84px;display:flex;align-items:flex-start;
+  justify-content:center;padding-top:10px;font-size:26px;color:rgba(255,255,255,.35)}
+
+.sec-title{font-size:18px;font-weight:900;letter-spacing:1px;color:var(--text2);
+  text-transform:uppercase;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--border); margin-top: 100px;}
+.tbl-wrap{background:var(--bg2);border-radius:12px;border:1px solid var(--border);
+  overflow:hidden;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:var(--bg3);padding:9px 10px;text-align:center;font-size:11px;font-weight:700;
+  letter-spacing:.5px;color:var(--text2);text-transform:uppercase;border-bottom:1px solid var(--border);
+  white-space:nowrap}
+th:first-child{text-align:left}
+td{padding:9px 10px;text-align:center;border-bottom:1px solid rgba(255,255,255,.03)}
+td:first-child{text-align:left}
+tr:hover td{background:rgba(255,255,255,.02)}
+.b-cell{display:flex;align-items:center;gap:8px}
+.b-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+
+.pt.exact{color:var(--gold);font-weight:700}
+.pt.correct{color:var(--green);font-weight:700}
+.pt.wrong{color:var(--red)}
+.pt.prov-ok{color:var(--gray);font-style:italic}
+.pt.prov-no{color:var(--red);opacity:.6;font-style:italic}
+
+/* BETS */
+.bets-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+.btr-card{background:var(--bg2);border-radius:12px;border:1px solid var(--border);overflow:hidden}
+.btr-hdr{padding:14px 18px;display:flex;align-items:center;gap:12px}
+.btr-av{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-size:17px;font-weight:900;flex-shrink:0}
+.btr-info{flex:1}
+.btr-info h3{font-size:20px;font-weight:900;letter-spacing:.5px}
+.btr-info span{font-size:12px;color:var(--text2)}
+.btr-tot{text-align:right}
+.tot-n{font-size:26px;font-weight:900}
+.tot-l{font-size:11px;color:var(--text2)}
+.picks{padding:0 14px 14px;display:flex;flex-direction:column;gap:5px}
+.pick{display:flex;align-items:center;gap:6px;padding:7px 10px;border-radius:6px;background:var(--bg3)}
+.pick-series{font-size:11px;color:var(--text2);width:72px;flex-shrink:0;line-height:1.3}
+.pick-pred{font-size:15px;font-weight:700;flex:1;text-align:center}
+.pick-res{font-size:12px;font-weight:700;padding:2px 8px;border-radius:4px;min-width:68px;text-align:center;white-space:nowrap}
+.pick-res.exact{background:rgba(245,158,11,.15);color:var(--gold)}
+.pick-res.correct{background:rgba(34,197,94,.15);color:var(--green)}
+.pick-res.wrong{background:rgba(239,68,68,.15);color:var(--red)}
+.pick-res.prov-ok{background:rgba(100,116,139,.15);color:var(--gray)}
+.pick-res.prov-no{background:rgba(239,68,68,.08);color:var(--red);opacity:.7}
+
+/* LEGEND */
+.legend{display:flex;gap:14px;flex-wrap:wrap;padding:12px 16px;
+  background:var(--bg2);border-radius:8px;border:1px solid var(--border);margin-bottom:20px}
+.leg{display:flex;align-items:center;gap:6px;font-size:13px}
+.leg-d{width:9px;height:9px;border-radius:50%}
+
+/* ADMIN */
+.adm-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:1000;
+  overflow-y:auto;align-items:flex-start;justify-content:center;padding:30px 16px}
+.adm-ov.open{display:flex}
+.adm-modal{background:var(--bg2);border:1px solid var(--border);border-radius:14px;
+  padding:28px;width:100%;max-width:680px}
+.adm-modal h2{font-size:22px;font-weight:900;color:var(--gold);margin-bottom:22px;letter-spacing:1px}
+.adm-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
+.adm-item{background:var(--bg3);border-radius:10px;padding:14px;border:1px solid var(--border)}
+.adm-item h4{font-size:14px;font-weight:700;color:var(--text2);margin-bottom:10px;letter-spacing:.3px}
+.adm-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.adm-row label{font-size:13px;color:var(--text2);width:90px;flex-shrink:0}
+.adm-row input[type=number]{background:var(--bg);border:1px solid var(--border);color:var(--text);
+  padding:5px 8px;border-radius:6px;width:64px;font-family:'Barlow Condensed',sans-serif;
+  font-size:16px;text-align:center}
+.adm-row input[type=checkbox]{width:15px;height:15px;cursor:pointer;accent-color:var(--green)}
+.adm-foot{display:flex;gap:10px;justify-content:flex-end}
+.btn{padding:9px 22px;border-radius:8px;font-family:'Barlow Condensed',sans-serif;
+  font-size:15px;font-weight:700;cursor:pointer;border:none;transition:.2s}
+.btn-ok{background:var(--gold);color:#000}
+.btn-ok:hover{background:#d97706}
+.btn-cn{background:var(--bg3);color:var(--text);border:1px solid var(--border)}
+.btn-cn:hover{background:var(--border)}
+
+@media(max-width:700px){
+  .bkt-grid{grid-template-columns:1fr}
+  .adm-grid{grid-template-columns:1fr}
+  .bets-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <h1>🏀 NBA PLAYOFFS 2026</h1>
+  <button class="adm-btn" onclick="openAdmin()">⚙ Admin</button>
+</div>
+
+<div class="content">
+  <div id="p-bracket" class="panel active"></div>
+  <div id="p-standings" class="panel"></div>
+  <div id="p-bets" class="panel"></div>
+</div>
+
+<div class="adm-ov" id="adm-ov">
+  <div class="adm-modal">
+    <h2>⚙ PANNEAU ADMIN</h2>
+    <div class="adm-grid" id="adm-grid"></div>
+    <div class="adm-foot">
+      <button class="btn btn-cn" onclick="closeAdmin()">Annuler</button>
+      <button class="btn btn-ok" onclick="saveAdmin()">💾 Sauvegarder</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────────────────
+
+const DEFAULT_SERIES = [
+  // WEST (1v8, 4v5, 3v6, 2v7)
+  {id:'okc_phx',conf:'West',s1:1,t1:'OKC',s2:8,t2:'PHX',w1:4,w2:0,done:true},
+  {id:'lal_hou',conf:'West',s1:4,t1:'LAL',s2:5,t2:'HOU',w1:3,w2:2,done:false},
+  {id:'den_min',conf:'West',s1:3,t1:'DEN',s2:6,t2:'MIN',w1:2,w2:3,done:false},
+  {id:'sas_por',conf:'West',s1:2,t1:'SAS',s2:7,t2:'POR',w1:4,w2:1,done:true},
+  // EAST (1v8, 4v5, 3v6, 2v7)
+  {id:'det_orl',conf:'East',s1:1,t1:'DET',s2:8,t2:'ORL',w1:2,w2:3,done:false},
+  {id:'cle_tor',conf:'East',s1:4,t1:'CLE',s2:5,t2:'TOR',w1:3,w2:2,done:false},
+  {id:'nyk_atl',conf:'East',s1:3,t1:'NYK',s2:6,t2:'ATL',w1:3,w2:2,done:false},
+  {id:'bos_phi',conf:'East',s1:2,t1:'BOS',s2:7,t2:'PHI',w1:3,w2:2,done:false},
+];
+
+const BETTORS = [
+  { name:'Jo', color:'#8b5cf6', ini:'J', picks:{
+    okc_phx:{w:'OKC',ws:4,ls:0}, lal_hou:{w:'LAL',ws:4,ls:3}, den_min:{w:'DEN',ws:4,ls:1}, sas_por:{w:'SAS',ws:4,ls:1},
+    det_orl:{w:'DET',ws:4,ls:1}, cle_tor:{w:'CLE',ws:4,ls:2}, nyk_atl:{w:'NYK',ws:4,ls:3}, bos_phi:{w:'BOS',ws:4,ls:1},
+  }},
+  { name:'TO', color:'#ef4444', ini:'T', picks:{
+    okc_phx:{w:'OKC',ws:4,ls:2}, lal_hou:{w:'HOU',ws:4,ls:2}, den_min:{w:'DEN',ws:4,ls:3}, sas_por:{w:'SAS',ws:4,ls:1},
+    det_orl:{w:'DET',ws:4,ls:0}, cle_tor:{w:'TOR',ws:4,ls:3}, nyk_atl:{w:'NYK',ws:4,ls:2}, bos_phi:{w:'BOS',ws:4,ls:1},
+  }},
+  { name:'Arthur', color:'#22c55e', ini:'A', picks:{
+    okc_phx:{w:'OKC',ws:4,ls:1}, lal_hou:{w:'HOU',ws:4,ls:1}, den_min:{w:'DEN',ws:4,ls:3}, sas_por:{w:'SAS',ws:4,ls:1},
+    det_orl:{w:'DET',ws:4,ls:1}, cle_tor:{w:'CLE',ws:4,ls:3}, nyk_atl:{w:'NYK',ws:4,ls:2}, bos_phi:{w:'BOS',ws:4,ls:1},
+  }},
+  { name:'Coco', color:'#f97316', ini:'C', picks:{
+    okc_phx:{w:'OKC',ws:4,ls:1}, lal_hou:{w:'LAL',ws:4,ls:2}, den_min:{w:'DEN',ws:4,ls:0}, sas_por:{w:'SAS',ws:4,ls:1},
+    det_orl:{w:'DET',ws:4,ls:2}, cle_tor:{w:'CLE',ws:4,ls:1}, nyk_atl:{w:'ATL',ws:4,ls:3}, bos_phi:{w:'BOS',ws:4,ls:2},
+  }},
+];
+
+const TNAME = {
+  OKC:'Thunder',PHX:'Suns',LAL:'Lakers',HOU:'Rockets',
+  DEN:'Nuggets',MIN:'Wolves',SAS:'Spurs',POR:'Trail Blazers',
+  DET:'Pistons',ORL:'Magic',CLE:'Cavaliers',TOR:'Raptors',
+  NYK:'Knicks',ATL:'Hawks',BOS:'Celtics',PHI:'76ers',
+};
+
+// ── STATE ─────────────────────────────────────────────────────────────────────
+
+let ST = [];
+
+function load() {
+  try { ST = JSON.parse(localStorage.getItem('nba26') || 'null') || cloneDefault(); }
+  catch(e) { ST = cloneDefault(); }
+}
+function cloneDefault() { return JSON.parse(JSON.stringify(DEFAULT_SERIES)); }
+function save() { localStorage.setItem('nba26', JSON.stringify(ST)); }
+function gs(id) { return ST.find(s=>s.id===id); }
+
+// ── SCORING ───────────────────────────────────────────────────────────────────
+
+function result(sid, bettor) {
+  const s = gs(sid);
+  const p = bettor.picks[sid];
+  if (s.done) {
+    const aw = s.w1>=4 ? s.t1 : s.t2;
+    const al = s.w1>=4 ? s.w2 : s.w1;
+    if (p.w !== aw) return {pts:0, type:'wrong'};
+    if (p.ls === al) return {pts:3, type:'exact'};
+    return {pts:1, type:'correct'};
+  } else {
+    const lead = s.w1>s.w2 ? s.t1 : s.w2>s.w1 ? s.t2 : null;
+    if (lead && lead===p.w) return {pts:1, type:'prov-ok'};
+    return {pts:0, type:'prov-no'};
+  }
+}
+
+function totals(b) {
+  let conf=0, prov=0;
+  ST.forEach(s => {
+    const r = result(s.id, b);
+    if (s.done) conf += r.pts; else prov += r.pts;
+  });
+  return {conf, prov, total: conf+prov};
+}
+
+// ── BRACKET ───────────────────────────────────────────────────────────────────
+
+function renderBracket() {
+  console.log('Rendering bracket with state:', ST);
+  const west = ST.filter(s=>s.conf==='West');
+  const east = ST.filter(s=>s.conf==='East');
+ const legendHtml = `
+    <br>
+    <div class="legend">
+      <div class="leg"><div class="leg-d" style="background:var(--gold)"></div><span><b>🎯 3 pts</b> — Score exact</span></div>
+      <div class="leg"><div class="leg-d" style="background:var(--green)"></div><span><b>✓ 1 pt</b> — Bon gagnant, score faux</span></div>
+      <div class="leg"><div class="leg-d" style="background:var(--red)"></div><span><b>✗ 0 pt</b> — Mauvais gagnant</span></div>
+      <div class="leg"><div class="leg-d" style="background:var(--gray)"></div><span><b>⏳ 1 pt prov.</b> — Gagnant prédit actuellement en tête</span></div>
+    </div>`;
+
+  document.getElementById('p-bracket').innerHTML = legendHtml +`
+    <div class="bkt-grid">
+      <div>
+        <div class="conf-hdr west">🌅 CONFÉRENCE OUEST</div>
+        <div class="series-list">${west.map(seriesCard).join('')}</div>
+      </div>
+      <div>
+        <div class="conf-hdr east">⚡ CONFÉRENCE EST</div>
+        <div class="series-list">${east.map(seriesCard).join('')}</div>
+      </div>
+    </div>`;
+}
+
+function seriesCard(s) {
+  const l1 = !s.done && s.w1>s.w2, l2 = !s.done && s.w2>s.w1;
+  const wi1 = s.done && s.w1>=4, wi2 = s.done && s.w2>=4;
+  const picks = BETTORS.map(b => {
+    const r = result(s.id, b);
+    const p = b.picks[s.id];
+    const icon = r.type==='exact'?'🎯':r.type==='correct'?'✓':r.type==='prov-ok'?'⏳':r.type==='wrong'?'✗':'⏳✗';
+    return `<span style="color:${b.color}" title="${b.name}: ${p.w} ${p.ws}-${p.ls} → ${r.pts}pt">${b.ini}${icon}</span>`;
+  }).join('');
+  const conf = s.conf==='West' ? '--west' : '--east';
+  return `
+    <div class="sc${s.done?' done':''}" style="border-left-color:${s.done?'var(--green)':'var(--gold)'}">
+      <div class="sc-top">
+        <div class="sc-picks">${picks}</div>
+        <span class="badge ${s.done?'fin':'live'}">${s.done?'✓ Terminée':'⚡ En cours'}</span>
+      </div>
+      <div class="matchup">
+        <div class="team-row${wi1?' winner':l1?' leading':''}">
+          <span class="seed">${s.s1}</span>
+          <span class="abbr">${s.t1} <small style="font-size:12px;color:var(--text2);font-weight:400">${TNAME[s.t1]}</small></span>
+          <span class="wins${wi1?' max':''}">${s.w1}</span>
+        </div>
+        <div class="team-row${wi2?' winner':l2?' leading':''}">
+          <span class="seed">${s.s2}</span>
+          <span class="abbr">${s.t2} <small style="font-size:12px;color:var(--text2);font-weight:400">${TNAME[s.t2]}</small></span>
+          <span class="wins${wi2?' max':''}">${s.w2}</span>
+        </div>
+      </div>
+    </div>`;
+}
+
+// ── STANDINGS ─────────────────────────────────────────────────────────────────
+
+function renderStandings() {
+  const ranked = BETTORS.map(b=>({...b,...totals(b)}))
+    .sort((a,b)=>b.total-a.total||b.conf-a.conf);
+
+  // Podium order: 2nd left, 1st middle, 3rd right
+  const po = ranked.length>=3 ? [ranked[1],ranked[0],ranked[2]] : ranked;
+  const H = [100,140,80];
+  const MED = ['🥈','🥇','🥉'];
+  const BG = [
+    'linear-gradient(180deg,#94a3b8,#64748b)',
+    'linear-gradient(180deg,#f59e0b,#d97706)',
+    'linear-gradient(180deg,#92400e,#78350f)'
+  ];
+
+  const podiumHtml = `
+    <div class="sec-title">Classement général</div>
+    <div class="podium-wrap">
+      ${po.slice(0,3).map((b,i)=>`
+        <div class="p-item">
+          <div class="p-avatar" style="background:${b.color}20;border:3px solid ${b.color};color:${b.color}">${b.ini}</div>
+          <div class="p-name">${b.name}</div>
+          <div class="p-pts"><b>${b.conf} pts</b><br><span>+${b.prov} ⏳</span><br><span style="font-size:11px">= ${b.total} tot.</span></div>
+          <div class="p-block" style="height:${H[i]}px;background:${BG[i]}">${MED[i]}</div>
+        </div>`).join('')}
+    </div>`;
+
+  const tableHtml = `
+    <div class="sec-title">Tableau détaillé</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr>
+          <th>Parieur</th>
+          ${ST.map(s=>`<th>${s.t1}<br><span style="color:var(--text2)">vs ${s.t2}</span></th>`).join('')}
+          <th>✓ Conf.</th><th>⏳ Prov.</th><th>Total</th>
+        </tr></thead>
+        <tbody>
+          ${ranked.map((b,ri)=>`
+            <tr>
+              <td><div class="b-cell"><div class="b-dot" style="background:${b.color}"></div><b>${ri+1}. ${b.name}</b></div></td>
+              ${ST.map(s=>{
+                const r=result(s.id,b), p=b.picks[s.id];
+                const map={exact:'🎯 3',correct:'✓ 1',wrong:'✗ 0','prov-ok':'⏳ 1','prov-no':'⏳ 0'};
+                return `<td><span class="pt ${r.type}" title="${p.w} ${p.ws}-${p.ls}">${map[r.type]}</span></td>`;
+              }).join('')}
+              <td><b style="color:var(--gold);font-size:16px">${b.conf}</b></td>
+              <td><span style="color:var(--gray)">+${b.prov}</span></td>
+              <td><b style="font-size:18px;color:var(--gold)">${b.total}</b></td>
+            </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>`;
+
+ 
+  document.getElementById('p-bracket').innerHTML += podiumHtml ;
+}
+
+// ── BETS ──────────────────────────────────────────────────────────────────────
+
+function renderBets() {
+  const ranked = BETTORS.map(b=>({...b,...totals(b)}))
+    .sort((a,b)=>b.total-a.total);
+
+
+  const cardsHtml = ranked.map(b => {
+    const picks = ST.map(s => {
+      const r = result(s.id, b);
+      const p = b.picks[s.id];
+      const map = {exact:['🎯 3 pts','exact'],correct:['✓ 1 pt','correct'],wrong:['✗ 0 pt','wrong'],'prov-ok':['⏳ 1 pt','prov-ok'],'prov-no':['⏳ 0 pt','prov-no']};
+      const [lbl,cls] = map[r.type];
+      const cc = s.conf==='West'?'var(--west)':'var(--east)';
+      return `
+        <div class="pick">
+          <span class="pick-series" style="color:${cc}">${s.t1}<br>vs ${s.t2}</span>
+          <span class="pick-pred">${p.w} ${p.ws}-${p.ls}</span>
+          <span class="pick-res ${cls}">${lbl}</span>
+        </div>`;
+    }).join('');
+
+    return `
+      <div class="btr-card" style="border-top:3px solid ${b.color}">
+        <div class="btr-hdr" style="background:${b.color}12">
+          <div class="btr-av" style="background:${b.color}20;border:2px solid ${b.color};color:${b.color}">${b.ini}</div>
+          <div class="btr-info">
+            <h3 style="color:${b.color}">${b.name}</h3>
+            <span>${b.conf} pts confirmés · ${b.prov} pts ⏳</span>
+          </div>
+          <div class="btr-tot">
+            <div class="tot-n" style="color:${b.color}">${b.total}</div>
+            <div class="tot-l">pts total</div>
+          </div>
+        </div>
+        <div class="picks">${picks}</div>
+      </div>`;
+  }).join('');
+
+  document.getElementById('p-bracket').innerHTML += `<div class="bets-grid">${cardsHtml}</div>`;
+}
+
+// ── ADMIN ─────────────────────────────────────────────────────────────────────
+
+function openAdmin() {
+  document.getElementById('adm-grid').innerHTML = ST.map(s=>`
+    <div class="adm-item">
+      <h4><span style="color:var(--text2)">${s.s1}</span> ${s.t1} <span style="color:var(--text2)">vs</span> <span style="color:var(--text2)">${s.s2}</span> ${s.t2}</h4>
+      <div class="adm-row"><label>${s.t1} victoires</label><input type="number" id="w1_${s.id}" value="${s.w1}" min="0" max="4"></div>
+      <div class="adm-row"><label>${s.t2} victoires</label><input type="number" id="w2_${s.id}" value="${s.w2}" min="0" max="4"></div>
+      <div class="adm-row"><label>Terminée</label><input type="checkbox" id="fin_${s.id}" ${s.done?'checked':''}></div>
+    </div>`).join('');
+  document.getElementById('adm-ov').classList.add('open');
+}
+
+function closeAdmin() { document.getElementById('adm-ov').classList.remove('open'); }
+
+function saveAdmin() {
+  ST.forEach(s => {
+    s.w1 = Math.min(4, Math.max(0, parseInt(document.getElementById('w1_'+s.id).value)||0));
+    s.w2 = Math.min(4, Math.max(0, parseInt(document.getElementById('w2_'+s.id).value)||0));
+    s.done = document.getElementById('fin_'+s.id).checked;
+  });
+  save();
+  closeAdmin();
+  renderAll();
+}
+
+document.getElementById('adm-ov').addEventListener('click', e=>{ if(e.target===e.currentTarget) closeAdmin(); });
+
+// ── TABS ──────────────────────────────────────────────────────────────────────
+
+function switchTab(name, el) {
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('p-'+name).classList.add('active');
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+
+function renderAll() { renderBracket(); renderStandings(); renderBets(); }
+load();
+renderAll();
+</script>
+</body>
+</html>
